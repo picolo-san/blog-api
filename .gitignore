@@ -30,3 +30,4 @@ env/
 *.sqlite3
 
 node_modules
+/src/generated/prisma

@@ -1,10 +1,9 @@
-import {Pool} from 'pg';
-import dotenv from 'dotenv';
+import { PrismaClient } from "@prisma/client";
 
-dotenv.config();
+const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
 
-const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-});
+export const prisma = globalForPrisma.prisma || new PrismaClient();
 
-export default pool;
+if (process.env.NODE_ENV === "production") globalForPrisma.prisma = prisma;
+
+export default prisma;
